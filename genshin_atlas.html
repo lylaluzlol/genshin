@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Genshin Impact — Enciclopedia por Naciones</title>
+  <meta name="description" content="Página interactiva y sin imágenes que explica la historia por naciones y personajes de Genshin Impact. Incluye tabla dinámica de nivel de poder.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #0f1724; /* deep navy */
+      --accent1: #7ee7ff; /* cyan */
+      --accent2: #ffb86b; /* warm */
+      --muted: #9aa8b2;
+      --card: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+      --glass-strong: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.06);
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg1) 0%, #071226 60%);color:#e6f0f6}
+    .container{max-width:1100px;margin:32px auto;padding:24px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--accent1),#9f7dff);box-shadow:0 6px 18px rgba(0,0,0,0.5);font-weight:800}
+    .brand h1{margin:0;font-size:20px}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:8px;align-items:center}
+    .btn{background:transparent;border:1px solid var(--glass-border);padding:8px 12px;border-radius:10px;font-weight:600;color:var(--accent1);cursor:pointer}
+    .btn:hover{transform:translateY(-3px)}
+
+    .hero{margin-top:18px;padding:20px;border-radius:16px;backdrop-filter:blur(6px);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .hero-left h2{margin:0;font-size:24px}
+    .hero-left p{color:var(--muted);line-height:1.5}
+
+    /* Decorative shapes with CSS (no images) */
+    .shape{position:relative}
+    .shape:before{content:'';position:absolute;right:-40px;top:-36px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(126,231,255,0.12),transparent 30%);filter:blur(18px)}
+    .shape:after{content:'';position:absolute;left:-30px;bottom:-30px;width:120px;height:120px;border-radius:20px;background:linear-gradient(135deg,rgba(255,184,107,0.06),transparent);transform:rotate(18deg)}
+
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--glass-border)}
+
+    .nations{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+    .nation{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);position:relative;overflow:hidden}
+    .nation h3{margin:0 0 6px 0}
+    .nation p{margin:0;color:var(--muted);font-size:14px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;margin-top:10px}
+
+    /* power table */
+    .table-wrap{margin-top:18px}
+    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .search{flex:1;min-width:200px}
+    input[type="search"],select{background:transparent;border:1px solid var(--glass-border);padding:10px 12px;border-radius:10px;color:inherit}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{padding:10px;border-bottom:1px dashed rgba(255,255,255,0.04);text-align:left}
+    th{font-size:13px;color:var(--muted)}
+    tr:hover td{background:linear-gradient(90deg,rgba(255,255,255,0.01),transparent)}
+    .power{font-weight:800}
+
+    /* responsive */
+    @media (max-width:880px){.hero{grid-template-columns:1fr}.logo{width:56px;height:56px}}
+
+    /* playful micro-interactions */
+    .nation:hover{transform:translateY(-6px);transition:transform .25s}
+    .download{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#072032;border:none}
+
+    footer{color:var(--muted);margin-top:20px;text-align:center;font-size:13px}
+  </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">GI</div>
+        <div>
+          <h1>Genshin: Atlas por Naciones</h1>
+          <p>Guía visual — historia por nación, personajes destacados y tabla de poder (sin imágenes).</p>
+        </div>
+      </div>
+      <nav>
+        <button class="btn" onclick="scrollToSection('naciones')">Naciones</button>
+        <button class="btn" onclick="scrollToSection('tabla')">Tabla de poder</button>
+        <button class="btn download" id="downloadBtn">Descargar HTML</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left shape">
+          <h2>Una enciclopedia dinámica y sin imágenes</h2>
+          <p>Esta página condensa la historia y la esencia de cada nación en Teyvat junto con perfiles de personajes representativos. Está diseñada para ser interactiva, legible y divertida, usando formas CSS, tipografía, paletas y microinteracciones — sin recursos gráficos externos.</p>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <span class="tag" style="background:rgba(126,231,255,0.08);color:var(--accent1)">Estética dinámica</span>
+            <span class="tag" style="background:rgba(159,125,255,0.06);color:#9f7dff">Paleta atractiva</span>
+            <span class="tag" style="background:rgba(255,184,107,0.04);color:var(--accent2)">Sin imágenes</span>
+          </div>
+        </div>
+
+        <aside class="card" style="height:100%">
+          <h3 style="margin-top:0">Índice rápido</h3>
+          <ol style="padding-left:18px;color:var(--muted)">
+            <li><button class="btn" onclick="scrollToSection('naciones')">Naciones y su historia</button></li>
+            <li style="margin-top:6px"><button class="btn" onclick="scrollToSection('tabla')">Tabla de poder interactiva</button></li>
+            <li style="margin-top:6px"><button class="btn" onclick="showTips()">Consejos de lectura</button></li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="naciones" style="margin-top:20px">
+        <h2>Historia por naciones (resumen)</h2>
+        <p style="color:var(--muted)">A continuación verás resúmenes pensados para captar la esencia de cada región de Teyvat. Cada bloque incluye personajes representativos y puntos narrativos clave.</p>
+
+        <div class="nations">
+          <article class="nation card">
+            <h3>Mondstadt — Ciudad del Viento</h3>
+            <p>Mondstadt es la tierra de la libertad y la música. Gobernada culturalmente por la influencia del Arconte Anemo, la nación emergió de sacrificios y alianzas antiguas. Su espíritu libre contrasta con antiguas pruebas que forjaron a su gente.</p>
+            <p style="margin-top:8px;"><strong>Personajes representativos:</strong> Venti (bardo arconte), Jean (Gran Maestra), Diluc (noble rebelde).</p>
+            <span class="tag" style="background:rgba(126,231,255,0.04);color:var(--accent1)">Viento — Libertad</span>
+          </article>
+
+          <article class="nation card">
+            <h3>Liyue — Puerto de contratos</h3>
+            <p>Liyue es comercio, tradiciones y contratos. Bajo la tutela del Arconte Geo, su historia está tejida con rituales, gremios y una economía que honra el equilibrio entre tradición y modernidad.</p>
+            <p style="margin-top:8px;"><strong>Personajes representativos:</strong> Zhongli (Arconte Geo), Keqing (funcionaria inquisitiva), Ningguang (comerciante).</p>
+            <span class="tag" style="background:rgba(159,125,255,0.04);color:#9f7dff">Geo — Contrato</span>
+          </article>
+
+          <article class="nation card">
+            <h3>Inazuma — Isla del Rayo</h3>
+            <p>Una nación marcada por su aislamiento y la visión del Raiden Shogun. Inazuma experimentó tensiones entre tradición y control absoluto, con arcos narrativos centrados en resistencias, reformas y consecuencias divinas.</p>
+            <p style="margin-top:8px;"><strong>Personajes representativos:</strong> Raiden Shogun (Arconte Electro), Ei, Baal; Yae Miko (misteriosa).</p>
+            <span class="tag" style="background:rgba(255,184,107,0.04);color:var(--accent2)">Electro — Orden</span>
+          </article>
+
+          <article class="nation card">
+            <h3>Sumeru — Sabiduría y bosques</h3>
+            <p>Sumeru valora el conocimiento. Sus académicos y clérigos han influido en la política y la filosofía de Teyvat. Sus conflictos suelen girar alrededor de información prohibida, fe y el precio del saber.</p>
+            <p style="margin-top:8px;"><strong>Personajes representativos:</strong> Tighnari (erudito vegetal), Nahida (Arconte Dendro), Alhaitham (intelectual).</p>
+            <span class="tag" style="background:rgba(86,203,138,0.06);color:#5ecb87">Dendro — Sabiduría</span>
+          </article>
+
+          <article class="nation card">
+            <h3>Fontaine — Ley, agua y tecnología</h3>
+            <p>Fontaine mezcla ley, arte y tecnología. La nación está ligada al principio de justicia y al poder del agua, con complejas capas legales y avances mecánicos que alteran su tejido social.</p>
+            <p style="margin-top:8px;"><strong>Personajes representativos:</strong> (Personajes vinculados al elemento Hydro y elementos legales y tecnológicos).</p>
+            <span class="tag" style="background:linear-gradient(90deg,#76b3ff33,#a7f0ff33);color:#7ec8ff">Hydro — Justicia</span>
+          </article>
+
+          <article class="nation card">
+            <h3>Nâtlan, Snezhnaya y otras</h3>
+            <p>Otras naciones ofrecen tonos culturales variados: Nâtlan (fuego y tradiciones tribales), Snezhnaya (poder político y el Fatui), Natlan y regiones por descubrir. Cada una aporta conflicto y diversidad a Teyvat.</p>
+            <p style="margin-top:8px;"><strong>Personajes representativos:</strong> Childe/Tartaglia (Fatui), personajes de nuevo lore varían según actualizaciones.</p>
+            <span class="tag" style="background:rgba(255,120,120,0.04);color:#ff9a9a">Fuego &amp; Política</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="tabla" class="table-wrap">
+        <h2>Tabla de nivel de poder — Clasificación interactiva</h2>
+        <p style="color:var(--muted)">Filtra por nación, busca por nombre y ordena por nivel. Esta tabla es orientativa y pensada para comparación rápida.</p>
+
+        <div class="controls">
+          <input class="search" id="search" type="search" placeholder="Buscar personaje..." oninput="renderTable()">
+          <select id="filterNation" onchange="renderTable()">
+            <option value="all">Todas las naciones</option>
+            <option value="Mondstadt">Mondstadt</option>
+            <option value="Liyue">Liyue</option>
+            <option value="Inazuma">Inazuma</option>
+            <option value="Sumeru">Sumeru</option>
+            <option value="Fontaine">Fontaine</option>
+            <option value="Otros">Otros</option>
+          </select>
+          <select id="sortBy" onchange="renderTable()">
+            <option value="power_desc">Ordenar: Poder (alto → bajo)</option>
+            <option value="power_asc">Ordenar: Poder (bajo → alto)</option>
+            <option value="name_asc">Ordenar: Nombre (A → Z)</option>
+            <option value="name_desc">Ordenar: Nombre (Z → A)</option>
+          </select>
+        </div>
+
+        <div style="overflow:auto;margin-top:10px">
+          <table id="powerTable" class="card">
+            <thead>
+              <tr>
+                <th>Personaje</th>
+                <th>Nación</th>
+                <th>Elemento</th>
+                <th>Rol</th>
+                <th>Poder (1-100)</th>
+              </tr>
+            </thead>
+            <tbody><tr>
+          <td><strong>Zhongli</strong><div style="color:var(--muted);font-size:12px">Support/Shielder</div></td>
+          <td>Liyue</td>
+          <td>Geo</td>
+          <td>Support/Shielder</td>
+          <td class="power">95</td>
+        </tr><tr>
+          <td><strong>Raiden Shogun</strong><div style="color:var(--muted);font-size:12px">Support/Burst</div></td>
+          <td>Inazuma</td>
+          <td>Electro</td>
+          <td>Support/Burst</td>
+          <td class="power">93</td>
+        </tr><tr>
+          <td><strong>Venti</strong><div style="color:var(--muted);font-size:12px">Support/Anemo</div></td>
+          <td>Mondstadt</td>
+          <td>Anemo</td>
+          <td>Support/Anemo</td>
+          <td class="power">92</td>
+        </tr><tr>
+          <td><strong>Diluc</strong><div style="color:var(--muted);font-size:12px">DPS</div></td>
+          <td>Mondstadt</td>
+          <td>Pyro</td>
+          <td>DPS</td>
+          <td class="power">90</td>
+        </tr><tr>
+          <td><strong>Nahida</strong><div style="color:var(--muted);font-size:12px">Support</div></td>
+          <td>Sumeru</td>
+          <td>Dendro</td>
+          <td>Support</td>
+          <td class="power">89</td>
+        </tr><tr>
+          <td><strong>Yae Miko</strong><div style="color:var(--muted);font-size:12px">Sub-DPS</div></td>
+          <td>Inazuma</td>
+          <td>Electro</td>
+          <td>Sub-DPS</td>
+          <td class="power">88</td>
+        </tr><tr>
+          <td><strong>Childe</strong><div style="color:var(--muted);font-size:12px">DPS/Hybrid</div></td>
+          <td>Otros</td>
+          <td>Hydro</td>
+          <td>DPS/Hybrid</td>
+          <td class="power">88</td>
+        </tr><tr>
+          <td><strong>Mona</strong><div style="color:var(--muted);font-size:12px">Support/Sub-DPS</div></td>
+          <td>Otros</td>
+          <td>Hydro</td>
+          <td>Support/Sub-DPS</td>
+          <td class="power">87</td>
+        </tr><tr>
+          <td><strong>Jean</strong><div style="color:var(--muted);font-size:12px">Support/Healer</div></td>
+          <td>Mondstadt</td>
+          <td>Anemo</td>
+          <td>Support/Healer</td>
+          <td class="power">86</td>
+        </tr><tr>
+          <td><strong>Tighnari</strong><div style="color:var(--muted);font-size:12px">DPS</div></td>
+          <td>Sumeru</td>
+          <td>Dendro</td>
+          <td>DPS</td>
+          <td class="power">86</td>
+        </tr><tr>
+          <td><strong>Keqing</strong><div style="color:var(--muted);font-size:12px">DPS</div></td>
+          <td>Liyue</td>
+          <td>Electro</td>
+          <td>DPS</td>
+          <td class="power">84</td>
+        </tr><tr>
+          <td><strong>Ningguang</strong><div style="color:var(--muted);font-size:12px">Burst DPS</div></td>
+          <td>Liyue</td>
+          <td>Geo</td>
+          <td>Burst DPS</td>
+          <td class="power">80</td>
+        </tr><tr>
+          <td><strong>Kokomi</strong><div style="color:var(--muted);font-size:12px">Healer</div></td>
+          <td>Fontaine</td>
+          <td>Hydro</td>
+          <td>Healer</td>
+          <td class="power">78</td>
+        </tr></tbody>
+          </table>
+        </div>
+
+        <p style="color:var(--muted);margin-top:10px">*La puntuación es una guía rápida basada en impacto narrativo, disponibilidad en juego y versatilidad. No reemplaza cálculos de build.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <small>Creado con — CSS, HTML y JavaScript. Sin imágenes. Diseño pensado para ser legible y con personalidad.</small>
+    </footer>
+  </div>
+
+  <script>
+    // Datos iniciales de personajes y 'poder'. Puedes editar o ampliar.
+    const characters = [
+      {name:'Venti', nation:'Mondstadt', element:'Anemo', role:'Support/Anemo', power:92},
+      {name:'Jean', nation:'Mondstadt', element:'Anemo', role:'Support/Healer', power:86},
+      {name:'Diluc', nation:'Mondstadt', element:'Pyro', role:'DPS', power:90},
+      {name:'Zhongli', nation:'Liyue', element:'Geo', role:'Support/Shielder', power:95},
+      {name:'Keqing', nation:'Liyue', element:'Electro', role:'DPS', power:84},
+      {name:'Ningguang', nation:'Liyue', element:'Geo', role:'Burst DPS', power:80},
+      {name:'Raiden Shogun', nation:'Inazuma', element:'Electro', role:'Support/Burst', power:93},
+      {name:'Yae Miko', nation:'Inazuma', element:'Electro', role:'Sub-DPS', power:88},
+      {name:'Tighnari', nation:'Sumeru', element:'Dendro', role:'DPS', power:86},
+      {name:'Nahida', nation:'Sumeru', element:'Dendro', role:'Support', power:89},
+      {name:'Childe', nation:'Otros', element:'Hydro', role:'DPS/Hybrid', power:88},
+      {name:'Mona', nation:'Otros', element:'Hydro', role:'Support/Sub-DPS', power:87},
+      {name:'Kokomi', nation:'Fontaine', element:'Hydro', role:'Healer', power:78}
+    ];
+
+    // Render table with filters and sorting
+    function renderTable(){
+      const tbody = document.querySelector('#powerTable tbody');
+      const query = document.getElementById('search').value.trim().toLowerCase();
+      const nation = document.getElementById('filterNation').value;
+      const sortBy = document.getElementById('sortBy').value;
+
+      let data = characters.filter(c=>{
+        const matchesQ = c.name.toLowerCase().includes(query) || c.element.toLowerCase().includes(query) || c.role.toLowerCase().includes(query);
+        const matchesNation = (nation==='all') || (c.nation===nation);
+        return matchesQ && matchesNation;
+      });
+
+      if(sortBy==='power_desc') data.sort((a,b)=>b.power-a.power);
+      if(sortBy==='power_asc') data.sort((a,b)=>a.power-b.power);
+      if(sortBy==='name_asc') data.sort((a,b)=>a.name.localeCompare(b.name));
+      if(sortBy==='name_desc') data.sort((a,b)=>b.name.localeCompare(a.name));
+
+      tbody.innerHTML = '';
+      for(const c of data){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${c.name}</strong><div style='color:var(--muted);font-size:12px'>${c.role}</div></td>
+          <td>${c.nation}</td>
+          <td>${c.element}</td>
+          <td>${c.role}</td>
+          <td class='power'>${c.power}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      if(data.length===0){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan='5' style='color:var(--muted)'>No se encontraron personajes con esos filtros.</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    // Small tips modal (native alert for simplicity)
+    function showTips(){
+      alert('Consejos:\n- Usa el buscador para encontrar personajes por nombre, rol o elemento.\n- Filtra por nación para comparar sólo personajes de la misma región.\n- La puntuación es orientativa: para cálculos finos revisa estadísticas y sinergias.');
+    }
+
+    function scrollToSection(id){
+      document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // Download current HTML as a file
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const html = `<!doctype html>\n${document.documentElement.outerHTML}`;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'genshin_atlas.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // init
+    renderTable();
+  </script>
+
+
+</body></html>
